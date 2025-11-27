@@ -1,0 +1,23 @@
+<div class="container">
+  <h2>Todo List</h2>
+
+  <form [formGroup]="form" (ngSubmit)="editingTodo() ? editTodo() : addTodo()">
+    <input type="text" formControlName="title" [placeholder]="editingTodo() ? 'Edit Todo' : 'New Todo'" />
+    <label>
+      <input type="checkbox" formControlName="completed" /> Completed
+    </label>
+    <button type="submit" [disabled]="form.invalid">{{ editingTodo() ? 'Update' : 'Add' }}</button>
+    <button type="button" *ngIf="editingTodo()" (click)="cancelEdit()">Cancel</button>
+  </form>
+
+  <ul>
+    <li *ngFor="let todo of todos()">
+      <input type="checkbox" [checked]="todo.completed" (change)="toggle(todo)" />
+      <span [style.text-decoration]="todo.completed ? 'line-through' : 'none'">
+        {{ todo.title }}
+      </span>
+      <button (click)="startEdit(todo)">Edit</button>
+      <button (click)="deleteTodo(todo.id!)">Delete</button>
+    </li>
+  </ul>
+</div>

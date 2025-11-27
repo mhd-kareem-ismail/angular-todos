@@ -1,0 +1,112 @@
+.container {
+  max-width: 600px;
+  margin: 0 auto;
+  padding: calc(var(--spacing) * 3);
+}
+
+h2 {
+  color: var(--text-color);
+  margin-bottom: calc(var(--spacing) * 3);
+}
+
+form {
+  display: flex;
+  gap: var(--spacing);
+  margin-bottom: calc(var(--spacing) * 3);
+  padding: calc(var(--spacing) * 2);
+  background: var(--white);
+  border-radius: var(--border-radius);
+  border: 1px solid var(--border-color);
+}
+
+input[type='text'] {
+  flex: 1;
+  padding: calc(var(--spacing) * 1.5);
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius);
+  font-size: 14px;
+}
+
+label {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--spacing) / 2);
+  font-size: 14px;
+}
+
+button {
+  padding: calc(var(--spacing) * 1.5) calc(var(--spacing) * 2);
+  border: none;
+  border-radius: var(--border-radius);
+  cursor: pointer;
+  font-size: 14px;
+  transition: background-color 0.2s;
+}
+
+button[type='submit'] {
+  background: var(--primary-color);
+  color: var(--white);
+}
+
+button[type='submit']:hover:not(:disabled) {
+  background: var(--primary-hover);
+}
+
+button[type='submit']:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+button[type='button'] {
+  background: var(--danger-color);
+  color: var(--white);
+}
+
+button[type='button']:hover {
+  background: var(--danger-hover);
+}
+
+ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+li {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing);
+  padding: calc(var(--spacing) * 1.5);
+  margin-bottom: var(--spacing);
+  background: var(--white);
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius);
+}
+
+li span {
+  flex: 1;
+  font-size: 14px;
+}
+
+li button {
+  padding: calc(var(--spacing) / 2) var(--spacing);
+  font-size: 12px;
+}
+
+li button:first-of-type {
+  background: var(--success-color);
+  color: var(--white);
+}
+
+li button:first-of-type:hover {
+  background: #218838;
+}
+
+li button:last-of-type {
+  background: var(--danger-color);
+  color: var(--white);
+}
+
+li button:last-of-type:hover {
+  background: var(--danger-hover);
+}
